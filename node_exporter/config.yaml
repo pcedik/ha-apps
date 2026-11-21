@@ -1,0 +1,17 @@
+name: Node Exporter (minimal)
+description: Prometheus node_exporter for host metrics, with minimal privileges
+version: "1.12.1"
+slug: node_exporter
+url: https://github.com/pcedik/ha-apps/tree/main/node_exporter
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+# Host network only: node_exporter listens on the host's :9100 and sees the host's
+# network interfaces. No host_pid, no docker_api, no Supervisor/HA API access,
+# protection mode stays on, default AppArmor profile.
+host_network: true
+options: {}
+schema: {}
