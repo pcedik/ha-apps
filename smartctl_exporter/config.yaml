@@ -1,0 +1,23 @@
+name: SMART Exporter (minimal)
+description: Prometheus smartctl_exporter for the host disk's SMART data, with minimal privileges
+version: "0.15.0"
+slug: smartctl_exporter
+url: https://github.com/pcedik/ha-apps/tree/main/smartctl_exporter
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+# Host network: the exporter listens on the host's :9633.
+# Only the one disk is passed in (/dev/sda = the boot SSD on rp01) plus CAP_SYS_RAWIO,
+# which smartctl needs for the ATA pass-through (SG_IO) ioctl. Tested 2026-11-28:
+# root + this device + SYS_RAWIO is enough; no privileged mode, no SYS_ADMIN,
+# default AppArmor profile, protection mode stays on, no Supervisor/HA API access.
+host_network: true
+devices:
+  - /dev/sda
+privileged:
+  - SYS_RAWIO
+options: {}
+schema: {}
